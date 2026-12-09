@@ -1,42 +1,38 @@
+#include <algorithm>
 #include <string>
-#include <unordered_set>
 #include <vector>
 
 using namespace std;
 
-bool isPrime(int n) {
-    if (n < 2) return false;
-
-    for (int i = 2; i * i <= n; i++) {
-        if (n % i == 0) return false;
+int prime(int num) {
+    if(num==1||num==0) return 0;
+    if(num==2) return 1;
+    
+    int a;
+    for(int j=1;j<num;j++) {
+        if(num<=j*j) {
+            a = j;
+            break;
+        }
     }
-    return true;
+    for(int i=2;i<=a;i++) {
+        if(num%i==0) return 0;
+    }
+    
+    return 1;
 }
 
-int dfs(string& numbers, vector<bool>& used,
-        unordered_set<int>& checked, int num) {
-    int count = 0;
-
-    for (int i = 0; i < numbers.size(); i++) {
-        if (used[i]) continue;
-
-        int next = num * 10 + (numbers[i] - '0');
-
-        if (checked.insert(next).second && isPrime(next)) {
-            count++;
-        }
-
-        used[i] = true;
-        count += dfs(numbers, used, checked, next);
-        used[i] = false;
-    }
-
-    return count;
+int dfs() {
+    
 }
 
 int solution(string numbers) {
-    vector<bool> used(numbers.size(), false);
-    unordered_set<int> checked;
-
-    return dfs(numbers, used, checked, 0);
+    int answer = 0;
+    vector<int> num_list;
+    
+    for(i=0;i<numbers.size();i++) {
+        num_list.push_back(stoi(numbers[i]);
+    }
+    
+    return answer;
 }
